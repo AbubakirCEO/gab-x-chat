@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101116">
+  <title>GAB-X CHAT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">G</div>
+        <div>
+          <h2>GAB-X</h2>
+          <span>CHAT</span>
+        </div>
+      </div>
+
+      <button class="new-chat" id="newChat">+ Yangi suhbat</button>
+
+      <div class="side-label">MESSAGES</div>
+      <div id="chatList" class="chat-list"></div>
+
+      <div class="sidebar-bottom">
+        <button data-page="premium">Premium</button>
+        <button data-page="profile">Profil va sozlamalar</button>
+        <button data-page="admin">Control Center</button>
+      </div>
+
+      <div class="account-mini">
+        <div class="avatar">A</div>
+        <div class="account-info">
+          <b id="sideName">Abubakir</b>
+          <small id="sideId">GABX-000001</small>
+        </div>
+        <button id="logout" title="Chiqish">Chiqish</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu">Menu</button>
+        <div>
+          <div class="top-title" id="pageTitle">Xabarlar</div>
+          <div class="top-subtitle">GAB-X CHAT platform</div>
+        </div>
+        <div class="top-actions">
+          <button id="themeToggle">Light / Dark</button>
+          <div class="online-dot"></div>
+        </div>
+      </header>
+
+      <section id="messagesPage" class="page active">
+        <div class="chat-layout">
+          <div class="conversation">
+            <div class="conversation-head">
+              <div>
+                <h3>Suhbatlar</h3>
+                <p>Shaxsiy xabarlaringiz</p>
+              </div>
+              <input id="searchChats" placeholder="Qidirish...">
+            </div>
+            <div id="conversationItems"></div>
+          </div>
+
+          <div class="chat-window">
+            <div id="emptyChat" class="empty-state">
+              <div class="empty-logo">G</div>
+              <h2>GAB-X CHAT</h2>
+              <p>Suhbatni boshlash uchun foydalanuvchini tanlang.</p>
+              <button class="primary" id="emptyNewChat">Yangi suhbat</button>
+            </div>
+
+            <div id="activeChat" class="active-chat hidden">
+              <div class="chat-header">
+                <div class="avatar" id="chatAvatar">U</div>
+                <div class="chat-user">
+                  <b id="chatName">User</b>
+                  <small id="chatStatus">GAB-X foydalanuvchisi</small>
+                </div>
+                <div class="chat-tools">
+                  <button title="Ovozli qo‘ng‘iroq">Audio</button>
+                  <button title="Video qo‘ng‘iroq">Video</button>
+                  <button id="chatOptions">Sozlama</button>
+                </div>
+              </div>
+
+              <div id="messages" class="messages"></div>
+
+              <div class="composer">
+                <button id="attachButton" title="Fayl biriktirish">+</button>
+                <input type="file" id="fileInput" hidden>
+                <input id="messageInput" placeholder="Xabar yozing..." autocomplete="off">
+                <button id="sendButton" class="send-button">Yuborish</button>
+              </div>
+              <div id="fileNotice" class="file-notice"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="newChatPage" class="page">
+        <div class="content-card">
+          <h2>Yangi suhbat</h2>
+          <p>GAB-X ID yoki username orqali foydalanuvchini qidiring.</p>
+          <div class="search-row">
+            <input id="userSearch" placeholder="@username yoki GABX-000001">
+            <button class="primary" id="findUser">Qidirish</button>
+          </div>
+          <div id="searchResult"></div>
+          <div class="muted">Demo rejimida faqat namunaviy foydalanuvchilar mavjud.</div>
+        </div>
+      </section>
+
+      <section id="premiumPage" class="page">
+        <div class="content-card premium-card">
+          <div class="premium-label">GAB-X CHAT PREMIUM</div>
+          <h1>More than messaging.</h1>
+          <p>Premium imkoniyatlar bilan suhbat tajribangizni kengaytiring.</p>
+          <div class="price-grid">
+            <div class="price-box">
+              <h3>Oylik</h3>
+              <strong>29 000 UZS</strong>
+              <p>Har oy</p>
+              <button class="primary premiumBuy">Tanlash</button>
+            </div>
+            <div class="price-box featured">
+              <h3>Yillik</h3>
+              <strong>290 000 UZS</strong>
+              <p>12 oy uchun</p>
+              <button class="primary premiumBuy">Tanlash</button>
+            </div>
+          </div>
+          <h3>Premium imkoniyatlar</h3>
+          <div class="feature-grid">
+            <div>Maxsus guruhlar yaratish</div>
+            <div>Premium emojilar va stikerlar</div>
+            <div>AI tarjimon</div>
+            <div>AI chat yordamchisi</div>
+            <div>Maxsus profil bezaklari</div>
+            <div>Kengaytirilgan sozlamalar</div>
+          </div>
+          <p class="muted">To‘lov tizimi hali ulanmagan. Bu tariflar tasdiqlangan loyiha narxlaridir.</p>
+        </div>
+      </section>
+
+      <section id="profilePage" class="page">
+        <div class="content-card">
+          <h2>Shaxsiy profil</h2>
+          <div class="profile-avatar">A</div>
+          <label>Ism</label>
+          <input id="profileName" value="Abubakir">
+          <label>Username</label>
+          <input id="profileUsername" value="@abubakir">
+          <label>GAB-X ID</label>
+          <input value="GABX-000001" disabled>
+          <button class="primary" id="saveProfile">Saqlash</button>
+        </div>
+      </section>
+
+      <section id="adminPage" class="page">
+        <div class="content-card">
+          <div class="admin-heading">
+            <div>
+              <span class="premium-label">PRIVATE CONTROL CENTER</span>
+              <h2>CEO Dashboard</h2>
+            </div>
+            <span class="role-label">ADMIN INTERFACE DEMO</span>
+          </div>
+          <div class="stats">
+            <div><small>Foydalanuvchilar</small><strong>0</strong></div>
+            <div><small>Premium</small><strong>0</strong></div>
+            <div><small>Guruhlar</small><strong>0</strong></div>
+            <div><small>Shikoyatlar</small><strong>0</strong></div>
+          </div>
+          <h3>Premium boshqaruvi</h3>
+          <label>Foydalanuvchi GAB-X ID</label>
+          <input id="adminUserId" placeholder="GABX-000002">
+          <label>Muddat</label>
+          <select id="adminDuration">
+            <option value="30">30 kun</option>
+            <option value="365">365 kun</option>
+          </select>
+          <button class="primary" id="grantPremium">Premium berish</button>
+          <p class="muted">Bu faqat interfeys namoyishi. Haqiqiy admin vakolatlari serverda tekshirilishi shart.</p>
+          <div id="adminNotice"></div>
+        </div>
+      </section>
+
+      <footer class="footer">GAB-X CHAT <span>Independent communication platform</span></footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
