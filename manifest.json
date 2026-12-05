@@ -1,0 +1,11 @@
+
+{
+  "name": "GAB-X CHAT",
+  "short_name": "GAB-X",
+  "description": "Independent communication platform",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101116",
+  "theme_color": "#101116",
+  "orientation": "any"
+}
